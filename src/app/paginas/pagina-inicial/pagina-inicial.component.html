@@ -1,0 +1,40 @@
+<mat-form-field class="campo-busca">
+  <mat-icon matPrefix>search</mat-icon>
+  <input matInput placeholder="Pesquisar produtos" [(ngModel)]="filtroTexto" />
+</mat-form-field>
+
+<div class="p-altura">
+  <h2 class="titulos">Resumo</h2>
+  <mat-divider />
+</div>
+
+<div class="grid-cards">
+  <mat-card class="resumo-card" *ngFor="let card of cardsResumo">
+    <div class="card-content">
+      <div>
+        <div class="textos">{{ card.titulo }}</div>
+        <div class="textos descricao">{{ card.subtitulo }}</div>
+      </div>
+      <div class="icone" [ngStyle]="{ 'background-color': card.corFundoIcone }">
+        <mat-icon>{{ card.icone }}</mat-icon>
+      </div>
+    </div>
+  </mat-card>
+</div>
+
+<div class="p-altura">
+  <h2 class="titulos">Ações rápidas</h2>
+  <mat-divider />
+</div>
+
+<div class="acoes-rapidas">
+  <button mat-stroked-button class="btn primario" (click)="adicionarProduto()">
+    <mat-icon>add_circle</mat-icon>
+    Adicionar produto
+  </button>
+
+  <button mat-stroked-button class="btn" (click)="verTodosProdutos()">
+    <mat-icon>list_alt</mat-icon>
+    Ver todos os produtos
+  </button>
+</div>

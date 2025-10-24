@@ -2,14 +2,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1rem;
-}
-
-h1 {
-  margin: 0;
-  font: 600 1.75rem / 140% Inter, "Noto Sans", sans-serif;
 }
 
 button {
-  background-color: #e2e8f0;
+  background-color: var(--secundary-color);
+  border-radius: 20px;
+  box-shadow: none;
+  color: black;
 }

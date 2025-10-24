@@ -1,4 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary-color: #1173d4 !important;
+  --secundary-color: #e2e8f0 !important;
+  --font-color: #4f5156 !important;
+  --font-family: Inter, "Noto Sans", sans-serif;
+  background-color: #f8fafc !important;
+}
 
 html,
 body {
@@ -6,10 +12,65 @@ body {
 }
 
 body {
-  font-family: Inter, "Noto Sans", sans-serif;
+  font-family: var(--font-family);
 }
 
-:root {
-  --primary-color: #1173d4;
-  background-color: #f8fafc;
+mat-divider {
+  border-top-color: var(--secundary-color) !important;
+}
+
+.titulos {
+  margin: 0;
+  padding-bottom: 0.5rem; // 8px
+  font: 600 1.75rem / 140% var(--font-family); // 28px
+
+  h2 {
+    font-size: 1.5rem; // 24px
+  }
+
+  h3 {
+    font-size: 1.25; // 20px
+  }
+}
+
+.textos {
+  padding-bottom: 0.5rem; // 8px
+  font: 600 1rem / 140% var(--font-family); // 28px
+
+  &.descricao {
+    font-size: 0.75rem;
+    color: #6b7280;
+  }
+}
+
+.m-altura {
+  margin: 1rem 0; // 16px
+
+  &.destaque {
+    margin: 1.5rem 0; // 24px
+  }
+}
+
+.m-largura {
+  margin: 0 1rem; // 16px
+
+  &.destaque {
+    margin: 0 1.5rem; // 24px
+  }
+}
+
+.p-altura {
+  padding: 1rem 0; // 16px
+
+  &.destaque {
+    padding: 1.5rem 0; // 24px
+  }
+}
+
+.p-largura {
+  padding: 0 1rem; // 16px
+
+  &.destaque {
+    padding: 0 1.5rem; // 24px
+  }
 }
