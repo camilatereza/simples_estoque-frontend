@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CompartilhadosModule } from '../../compartilhados/compartilhados.module';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 interface ResumoCard {
   titulo: string;
@@ -17,6 +18,7 @@ interface ResumoCard {
   styleUrl: './pagina-inicial.component.scss',
 })
 export class PaginaInicialComponent {
+  private readonly router = inject(Router);
   filtroTexto = '';
 
   // Dados mockados
@@ -48,8 +50,7 @@ export class PaginaInicialComponent {
   ];
 
   adicionarProduto() {
-    // mock: apenas alerta
-    alert('Abrir formulário de adicionar produto (mock).');
+    this.router.navigate(['/adicionar-produto']);
   }
 
   verTodosProdutos() {

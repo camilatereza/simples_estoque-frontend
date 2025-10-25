@@ -1,0 +1,81 @@
+<mat-card>
+  <form [formGroup]="produtoForm" (ngSubmit)="salvar()">
+    <!-- Nome do produto -->
+    <mat-form-field>
+      <mat-label>{{ "Nome do Produto" }}</mat-label>
+      <input
+        matInput
+        type="text"
+        formControlName="nome"
+        placeholder="Ex: Camiseta de Algodão"
+        [required]="true"
+      />
+
+      <mat-error *ngIf="produtoForm.get('nome')?.invalid">
+        {{ "Informe o nome do produto" }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Descrição -->
+    <mat-form-field>
+      <mat-label>{{ "Descrição" | titlecase }}</mat-label>
+      <input
+        matInput
+        type="text"
+        formControlName="descricao"
+        placeholder="Detalhes sobre o produto"
+      />
+    </mat-form-field>
+
+    <!-- Quantidade -->
+    <mat-form-field>
+      <mat-label>{{ "Quantidade" | titlecase }}</mat-label>
+      <input
+        matInput
+        type="number"
+        formControlName="quantidade"
+        placeholder="Ex: 100"
+        [required]="true"
+      />
+    </mat-form-field>
+
+    <!-- Preço de compra -->
+    <mat-form-field>
+      <mat-label>{{ "Preço de compra" | titlecase }}</mat-label>
+      <input
+        matInput
+        type="number"
+        step="0.01"
+        formControlName="preco_compra"
+        placeholder="Ex: R$ 25,00"
+      />
+    </mat-form-field>
+
+    <!-- Preço de venda -->
+    <mat-form-field>
+      <mat-label>{{ "Preço de venda" | titlecase }}</mat-label>
+      <input
+        matInput
+        type="number"
+        step="0.01"
+        formControlName="preco_venda"
+        placeholder="Ex: R$ 45,00"
+      />
+    </mat-form-field>
+  </form>
+
+  <mat-card-actions class="acoes-finais">
+    <button
+      mat-stroked-button
+      class="btn primario"
+      type="submit"
+      [disabled]="produtoForm.invalid"
+      (click)="salvar()"
+    >
+      Salvar
+    </button>
+    <button mat-stroked-button class="btn" (click)="cancelar()">
+      Cancelar
+    </button>
+  </mat-card-actions>
+</mat-card>

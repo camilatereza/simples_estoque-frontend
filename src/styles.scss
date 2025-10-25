@@ -43,6 +43,26 @@ mat-divider {
   }
 }
 
+/* Botões finais de ações da tela*/
+.acoes-finais {
+  display: flex;
+  gap: 0.75rem; // 12px
+
+  .btn {
+    display: flex;
+    align-items: center;
+    border: none;
+    gap: 0.5rem; // 8px
+    background: var(--secundary-color) !important;
+    color: var(--font-color) !important;
+
+    &.primario {
+      background: var(--primary-color) !important;
+      color: #fff !important;
+    }
+  }
+}
+
 .m-altura {
   margin: 1rem 0; // 16px
 
